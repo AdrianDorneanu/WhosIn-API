@@ -136,8 +136,9 @@ public class SecurityConfig {
                                 "/auth/signup",
                                 "/auth/login",
                                 "/auth/refresh",
+                                "/docs",
                                 "/swagger-ui/**",
-                                "/docs"
+                                "/v3/api-docs/**"
                         )
                         .permitAll()
 

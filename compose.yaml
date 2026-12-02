@@ -21,5 +21,34 @@ services:
       timeout: 5s
       retries: 10
 
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    image: whosin-api
+
+    ports:
+      - "${API_PORT:-8080}:8080"
+
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+
+#      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-whosin}
+#      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-whosin}
+#      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
+
+      DB_URL: jdbc:postgresql://postgres:5432/whosin
+      DB_USERNAME: ${POSTGRES_USER}
+      DB_PASSWORD: ${POSTGRES_PASSWORD}
+
+      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET}
+      JWT_ANONYMOUS_SECRET: ${JWT_ANONYMOUS_SECRET}
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+
 volumes:
   postgres-data:
